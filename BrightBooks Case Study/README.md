@@ -9,7 +9,7 @@ A clean, decision-ready Power BI dashboard built to transform a raw, uncleaned t
 ---
 
 ## 🎯 Business Objective
-BrightBooks has been selling books online for two years, with decisions largely driven by gut feel. his project audits and repairs the raw system export to deliver reliable answers on:
+BrightBooks has been selling books online for two years, with decisions largely driven by gut feel. This project audits and repairs the raw system export to deliver reliable answers on:
 * **True business size:** Total sales, cost, profit, profit margin, orders, and active buyers (out of 40 customers on file).
 * **Revenue drivers:** Top genres, broad group performance (*Fiction, Non-Fiction, Kids*), and bestselling books.
 * **Customer profile:** Spending patterns across income groups and geographic distribution.
@@ -28,32 +28,28 @@ BrightBooks has been selling books online for two years, with decisions largely 
 ---
 
 ## 🗂️ Data Model Structure
-The project transforms 6 raw CSV files into a clean **Star Schema** for accurate filtering and aggregation. As a core data-quality check, the cleaned `FactSales` table contains **exactly 236 valid rows**.
+The project transforms 6 raw CSV files into a clean **Star Schema** for accurate filtering and aggregation. As a core data-quality check, the cleaned `Sales` table contains **exactly 236 valid rows**.
 
 * **Fact Table:**
-  * `FactSales` (Cleaned transactional sales data: 236 verified rows)
+  * `Sales` (Cleaned transactional sales data: 236 verified rows)
 * **Target Table:**
   * `Targets` (Unpivoted/reshaped from `Targets.csv` to compare 2022 & 2023 actuals vs. targets by genre)
 * **Dimension Tables:**
-  * `DimDate` (Dedicated calendar table for time-based analysis and seasonality)
-  * `DimBook` (Book catalog and individual title details)
-  * `DimGenre` (Genre definitions and broad category rollups: *Fiction, Non-Fiction, Kids*)
-  * `DimCustomer` (Customer demographics, income brackets, and location for the 40 customers on file)
+  * `Date` (Dedicated calendar table for time-based analysis and seasonality)
+  * `Book` (Book catalog and individual title details)
+  * `Genre` (Genre definitions and broad category rollups: *Fiction, Non-Fiction, Kids*)
+  * `Customer` (Customer demographics, income brackets, and location for the 40 customers on file)
 
 ---
 
 ## 🧪 Key DAX Formulas Implemented
-
-*(Replace or adjust table/column names below to match your exact Power BI model.)*
-
 ### 1. Profit Margin %
 Calculates true profitability relative to verified total sales.
 ```dax
 Profit Margin % = 
 DIVIDE(
     [Total Profit], 
-    [Total Sales], 
-    0
+    [Total Sales]
 )
 ```
 
@@ -63,8 +59,7 @@ Measures whether revenue growth comes from bigger baskets or higher order volume
 Average Order Value = 
 DIVIDE(
     [Total Sales], 
-    [Total Orders], 
-    0
+    [Total Orders]
 )
 ```
 
@@ -74,16 +69,14 @@ Shows whether BrightBooks is overly dependent on a single genre.
 Genre Sales Share % = 
 DIVIDE(
     [Total Sales], 
-    CALCULATE([Total Sales], ALL('DimGenre')), 
-    0
+    CALCULATE([Total Sales], ALL('DimGenre'))
 )
 ```
 
 ### 4. Actual vs. Target Variance
 Compares verified sales against the reshaped `Targets` table.
 ```dax
-Sales vs Target = 
-[Total Sales] - [Total Target]
+Sales vs Target = [Total Sales] - [Total Target]
 ```
 
 ---
@@ -99,18 +92,9 @@ Sales vs Target =
 ---
 
 ## 💡 Core Insights Uncovered
-*(Fill in your exact numbers from `Brightbooks.pbix` before publishing.)*
-* **True Business Size:** Total verified sales of `[Insert Amount]`, profit of `[Insert Amount]` (`[Insert %]` margin) across `[Insert #]` orders and `[Insert #]` active buyers.
-* **Genre Concentration:** `[Top Genre]` leads revenue with `[Insert %]` of total sales; `[Top Broad Group]` dominates overall volume.
-* **Customer & Growth Drivers:** `[Summarize whether higher-income customers spend more, top city/country, and whether growth is driven by more orders or higher AOV.]`
-* **Target Performance:** Beat targets in `[Insert Genres/Year]` and missed in `[Insert Genres/Year]`.
-
----
-
-## 📌 Executive Recommendation
-* **We found:** `[Your 1-line core discovery from the data]`
-* **It matters because:** `[Your 1-line business impact]`
-* **Next we should:** `[Your 1-line concrete action for Farah Qureshi]`
+* **True Business Size:** Total verified sales of `$13.20K`, profit of `$5.81K` (`44.03%` margin) across `120` orders and `36` active buyers.
+* **Genre Concentration:** `Fantasy` leads revenue with `23%` of total sales; `Fiction` dominates overall volume.
+* **Target Performance:** Beat targets in `Biography` Genre and missed in `Children` Genre.
 
 ---
 
